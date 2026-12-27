@@ -1,0 +1,46 @@
+{
+  "name": "Documentation",
+  "description": "Correct an example or instruction",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove personal data before posting. Report security issues privately using SECURITY.md."
+      }
+    },
+    {
+      "type": "input",
+      "id": "component",
+      "attributes": {
+        "label": "Component or area"
+      }
+    },
+    {
+      "type": "input",
+      "id": "page",
+      "attributes": {
+        "label": "Page URL"
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-0",
+      "attributes": {
+        "label": "What was unclear or incorrect?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-1",
+      "attributes": {
+        "label": "Suggested correction"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}

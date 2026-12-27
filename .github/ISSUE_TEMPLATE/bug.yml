@@ -1,0 +1,73 @@
+{
+  "name": "Bug report",
+  "description": "Report a reproducible problem",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove personal data before posting. Report security issues privately using SECURITY.md."
+      }
+    },
+    {
+      "type": "input",
+      "id": "component",
+      "attributes": {
+        "label": "Component or area"
+      }
+    },
+    {
+      "type": "input",
+      "id": "page",
+      "attributes": {
+        "label": "Page URL"
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-0",
+      "attributes": {
+        "label": "Steps to reproduce"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-1",
+      "attributes": {
+        "label": "Expected behavior"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-2",
+      "attributes": {
+        "label": "What happened"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-3",
+      "attributes": {
+        "label": "Browser, device and viewport"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "integration",
+      "attributes": {
+        "label": "Which path failed (preview, code, prompt, CLI or save)? Include framework and CLI versions if relevant. Omit private URLs and secrets."
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Accessibility",
+  "description": "Report a barrier to using Inlay",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove personal data before posting. Report security issues privately using SECURITY.md."
+      }
+    },
+    {
+      "type": "input",
+      "id": "component",
+      "attributes": {
+        "label": "Component or area"
+      }
+    },
+    {
+      "type": "input",
+      "id": "page",
+      "attributes": {
+        "label": "Page URL"
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-0",
+      "attributes": {
+        "label": "How were you interacting with Inlay?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-1",
+      "attributes": {
+        "label": "What prevented you from completing the task?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-2",
+      "attributes": {
+        "label": "What did you expect?"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}
