@@ -1,0 +1,25 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+experiments/
+archived/
+coverage/
+*.log
+
+__pycache__/
+*.pyc
+
+# Local design exports and comparison tools
+/*.png
+/compare.html
+/review.html
+/prepare.py
+
+/dist/
+
+# Local experiments and reference-only artwork are not release inputs.
+/drafts/
+/scripts/preview-art/*.webp
+counts.sqlite*

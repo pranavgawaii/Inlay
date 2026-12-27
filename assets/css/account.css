@@ -1,0 +1,58 @@
+#settings {max-width:640px;margin:0 auto;min-height:55vh;font:400 15px/1.55 Geist,sans-serif}
+#settings h1 {margin:0 0 32px;font:500 clamp(30px,5vw,44px)/1.12 Syne,sans-serif;letter-spacing:-.055em}
+#settings h2 {margin:0 0 14px;font:600 24px/1.15 Syne,sans-serif}
+#settings p {font:400 14px/1.5 Geist,sans-serif;margin:0;color:var(--muted);overflow-wrap:anywhere}
+#settings p:empty {display:none}
+#settings button {min-height:40px;font-weight:500}
+#settings button:hover {color:var(--highlight)}
+#settings button:disabled {opacity:.5;cursor:default}
+#settings .identity {display:flex;align-items:center;gap:18px;margin-bottom:20px;overflow-wrap:anywhere}
+#settings strong {font:600 21px Syne,sans-serif}
+#portrait {flex:none;display:grid;place-items:center;width:72px;height:72px;background:var(--panel);border-radius:50%;overflow:hidden;font-size:24px}
+#portrait img {width:100%;height:100%;object-fit:cover}
+#settings label {display:block;margin:18px 0 7px;font-size:14px}
+#settings input {width:100%;padding:12px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--paper);font-size:16px}
+#settings .account-row {width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:64px;font:inherit;color:inherit;text-decoration:none}
+#settings #profile-form {margin-bottom:20px}
+#settings form .account-row {margin-top:8px}
+#settings #account-content>.account-row {border-top:1px solid var(--edge)}
+#settings .account-row > span+span {color:var(--muted);font-size:14px}
+#settings a:hover span {color:var(--highlight)}
+#settings .primary-account,#settings #login-account {padding:0 18px;border-radius:10px;background:var(--ink);color:var(--paper)}
+#settings #delete-account,#confirm-deletion button[type=submit] {color:light-dark(#b83533,#ff9387)}
+#confirm-deletion {width:min(420px,92vw);padding:26px;border:1px solid var(--edge);border-radius:18px;background:var(--paper);color:var(--ink)}
+#confirm-deletion::backdrop {background:#08081280}
+#settings input {color:var(--ink);caret-color:var(--highlight)}
+#settings input:focus {border-color:var(--highlight);box-shadow:0 0 0 3px color-mix(in srgb,var(--highlight) 14%,transparent)}
+#settings svg {stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;width:18px;height:18px}
+#settings .signal {margin-left:auto;width:36%;flex:none}
+#settings .signal svg {width:100%;height:auto;display:block;fill:var(--highlight);stroke:none}
+#settings #choose-image {position:relative;flex:none;border-radius:50%}
+.camera {position:absolute;bottom:-2px;right:-3px;width:29px;height:29px;border:2px solid var(--paper);background:var(--ink);color:var(--paper);border-radius:50%;display:grid;place-items:center}
+#settings .camera svg {width:15px;height:15px}
+#choose-image:hover .camera {background:var(--highlight)}
+#profile-form input {flex:1;min-width:0;height:46px}
+#settings #profile-form .account-row {flex-wrap:nowrap}
+#settings #profile-form .primary-account {height:46px;white-space:nowrap}
+#settings #profile-form {margin-bottom:26px}
+#settings .account-row > span {display:inline-flex;gap:12px;align-items:center}
+#settings #saved-total,#account-panel a small {display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;background:var(--panel);color:var(--ink);border-radius:7px;font:500 13px Geist,sans-serif;font-variant-numeric:tabular-nums}
+#settings a.account-row > span:last-child {gap:6px}
+#settings a.account-row svg:last-child {width:16px;height:16px}
+#settings .account-row > span:first-child svg,#logout-account svg {color:var(--muted)}
+#settings #logout-account {gap:12px}
+#settings #delete-account {font-size:14px}
+#settings #edit-result:not(:empty){margin-top:8px}
+@media(max-width:600px) {
+ .project-info:has(#settings) {margin:36px auto 48px}
+ #settings .signal {display:none}
+ #settings .identity {gap:14px;margin-bottom:22px}
+ #settings h1 {margin-bottom:26px}
+ #settings .account-row {font-size:14px;min-height:56px;gap:8px}
+ #settings .primary-account {padding-inline:13px}
+ #settings #portrait {width:62px;height:62px}
+ #settings #profile-form {margin-bottom:18px}
+}
+@media(max-width:359px){
+ #settings #profile-form .account-row {display:grid;grid-template-columns:1fr}
+}

@@ -1,0 +1,10 @@
+[
+  {"name":"Geist Pixel Square","kind":"Pixel","file":"geist-pixel-square.woff2","license":"Geist","weights":"400","fallback":"monospace","sample":"Midnight Arcade"},
+  {"name":"Redaction","kind":"Serif","file":"redaction.ttf","license":"Redaction","weights":"400","fallback":"serif","sample":"The Sunday Edition"},
+  {"name":"Outfit","kind":"Sans serif","file":"outfit.woff2","license":"Outfit","weights":"100 900","fallback":"sans-serif","sample":"Design in motion"},
+  {"name":"Quicksand","kind":"Rounded sans","file":"quicksand.woff2","license":"Quicksand","weights":"300 700","fallback":"sans-serif","sample":"Soft around the edges"},
+  {"name":"Syne","kind":"Display","file":"syne.woff2","license":"Syne","weights":"400 800","fallback":"sans-serif","sample":"Made with Inlay"},
+  {"name":"IBM Plex Mono","kind":"Monospace","file":"ibm-plex-mono.woff2","license":"IBMPlexMono","weights":"400","fallback":"monospace","sample":"index.tsx:42"},
+  {"name":"Source Serif 4","kind":"Serif","file":"source-serif-4.woff2","license":"SourceSerif4","weights":"200 900","fallback":"serif","sample":"Notes from the field"},
+  {"name":"Civane","kind":"Sans serif","sample":"City lights","source":"https://fonts.adobe.com/fonts/civane"}
+]

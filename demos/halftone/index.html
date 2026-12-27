@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Halftone</title>
+
+    <style>
+      body {
+        margin: 0;
+      }
+      body > [data-inlay="halftone"] {
+        min-height: 100svh;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-inlay="halftone">
+      <style>
+        @scope ([data-inlay="halftone"]) {
+          @media (prefers-reduced-motion: no-preference) {
+            .confirmed .arrow-badge svg {
+              animation: halftone-check 0.36s ease-out;
+            }
+            @keyframes halftone-check {
+              from {
+                scale: 0.55;
+                rotate: -16deg;
+              }
+              60% {
+                scale: 1.14;
+              }
+            }
+          }
+
+          :scope {
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            min-width: 0;
+            padding: 40px 12px;
+            background:
+              radial-gradient(#7871bd42 0.8px, transparent 1px) center / 8px 8px,
+              #e4e2fa;
+          }
+          .halftone-button {
+            --badge-size: 42px;
+            display: inline-flex;
+            align-items: center;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 6px;
+            border: 0;
+            border-radius: 100px;
+            background: #fff;
+            color: #171421;
+            box-shadow:
+              0 10px 21px -12px #4536a354,
+              0 2px 4px #39366819;
+            font:
+              500 16px/1 system-ui,
+              sans-serif;
+            letter-spacing: -0.035em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+          }
+          .halftone-button:active {
+            transform: scale(0.97);
+          }
+          .halftone-button:focus-visible {
+            outline: 2px solid #6a4ab7;
+            outline-offset: 4px;
+          }
+          .label-surface {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-items: center;
+            min-height: var(--badge-size);
+            min-width: 0;
+            overflow: hidden;
+            box-sizing: border-box;
+            border-radius: 100px;
+            /* Let the dots run behind the round badge, including both curved corners. */
+            padding: 0 calc(15px + var(--badge-size)) 0 16px;
+          }
+          .label {
+            position: relative;
+            min-width: 82px;
+            overflow-wrap: anywhere;
+          }
+          .label-surface::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(
+              ellipse 60px 45px at var(--glow-x, 50%) var(--glow-y, 50%),
+              #ffc66d,
+              #e452ab 42%,
+              #755fff 70%,
+              transparent
+            );
+            mask-image: radial-gradient(black 33%, transparent 38%);
+            mask-size: 5px 5px;
+            mask-position: center;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+          }
+          .halftone-button:focus-visible .label-surface::before {
+            opacity: 0.86;
+          }
+          @media (hover: hover) {
+            .label-surface:hover::before {
+              opacity: 0.86;
+            }
+            .halftone-button:hover .arrow-badge svg {
+              transform: translateX(2px);
+            }
+          }
+          .arrow-badge {
+            flex: 0 0 var(--badge-size);
+            height: var(--badge-size);
+            margin-left: calc(-1 * var(--badge-size));
+            z-index: 1;
+            pointer-events: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #201c34;
+            color: #fff;
+          }
+          .arrow-badge svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.2s ease;
+          }
+          .halftone-button.confirmed .arrow-badge {
+            background: #08795b;
+          }
+          .halftone-button.confirmed .arrow-badge svg {
+            transform: none;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .halftone-button,
+            .label-surface::before,
+            .arrow-badge svg {
+              transition: none;
+            }
+            .halftone-button:is(:hover, :active),
+            .halftone-button:hover .arrow-badge svg {
+              transform: none;
+            }
+          }
+        }</style
+      ><button type="button" class="halftone-button">
+        <span class="label-surface"><span class="label">Get Started</span></span
+        ><span class="arrow-badge" aria-hidden="true"
+          ><svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path></svg
+        ></span>
+      </button>
+    </div>
+    <script>
+      (() => {
+        var __create = Object.create;
+        var __defProp = Object.defineProperty;
+        var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+        var __getOwnPropNames = Object.getOwnPropertyNames;
+        var __getProtoOf = Object.getPrototypeOf;
+        var __hasOwnProp = Object.prototype.hasOwnProperty;
+        var __commonJS = (cb, mod) =>
+          function __require() {
+            try {
+              return (
+                mod ||
+                  (0, cb[__getOwnPropNames(cb)[0]])(
+                    (mod = { exports: {} }).exports,
+                    mod,
+                  ),
+                mod.exports
+              );
+            } catch (e) {
+              throw ((mod = 0), e);
+            }
+          };
+        var __copyProps = (to, from, except, desc) => {
+          if ((from && typeof from === "object") || typeof from === "function") {
+            for (let key of __getOwnPropNames(from))
+              if (!__hasOwnProp.call(to, key) && key !== except)
+                __defProp(to, key, {
+                  get: () => from[key],
+                  enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable,
+                });
+          }
+          return to;
+        };
+        var __toESM = (mod, isNodeMode, target) => (
+          (target = mod != null ? __create(__getProtoOf(mod)) : {}),
+          __copyProps(
+            // If the importer is in node compatibility mode or this is not an ESM
+            // file that has been converted to a CommonJS file using a Babel-
+            // compatible transform (i.e. "__esModule" has not been set), then set
+            // "default" to the CommonJS "module.exports" for node compatibility.
+            isNodeMode || !mod || !mod.__esModule
+              ? __defProp(target, "default", { value: mod, enumerable: true })
+              : target,
+            mod,
+          )
+        );
+
+        // node_modules/react/cjs/react-jsx-runtime.production.js
+        var require_react_jsx_runtime_production = __commonJS({
+          "node_modules/react/cjs/react-jsx-runtime.production.js"(exports) {
+            "use strict";
+            var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for(
+              "react.transitional.element",
+            );
+            var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
+            function jsxProd(type, config, maybeKey) {
+              var key = null;
+              void 0 !== maybeKey && (key = "" + maybeKey);
+              void 0 !== config.key && (key = "" + config.key);
+              if ("key" in config) {
+                maybeKey = {};
+                for (var propName in config)
+                  "key" !== propName && (maybeKey[propName] = config[propName]);
+              } else maybeKey = config;
+              config = maybeKey.ref;
+              return {
+                $$typeof: REACT_ELEMENT_TYPE,
+                type,
+                key,
+                ref: void 0 !== config ? config : null,
+                props: maybeKey,
+              };
+            }
+            exports.Fragment = REACT_FRAGMENT_TYPE;
+            exports.jsx = jsxProd;
+            exports.jsxs = jsxProd;
+          },
+        });
+
+        // node_modules/react/jsx-runtime.js
+        var require_jsx_runtime = __commonJS({
+          "node_modules/react/jsx-runtime.js"(exports, module) {
+            "use strict";
+            if (true) {
+              module.exports = require_react_jsx_runtime_production();
+            } else {
+              module.exports = null;
+            }
+          },
+        });
+
+        // react/halftone.tsx
+        var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
+        var arrow = "M5 12h14m-6-6 6 6-6 6";
+        var check = "M5 12l4 4L19 6";
+        function steerGlow(surface, clientX, clientY) {
+          const bounds = surface.getBoundingClientRect();
+          surface.style.setProperty(
+            "--glow-x",
+            ((clientX - bounds.left) / bounds.width) * 100 + "%",
+          );
+          surface.style.setProperty(
+            "--glow-y",
+            ((clientY - bounds.top) / bounds.height) * 100 + "%",
+          );
+        }
+        function connectHalftone(button) {
+          const surface = button.querySelector(".label-surface");
+          const label = button.querySelector(".label");
+          const icon = button.querySelector(".arrow-badge path");
+          const initial = label.textContent;
+          let timer = 0;
+          surface.addEventListener("pointermove", (event) =>
+            steerGlow(surface, event.clientX, event.clientY),
+          );
+          button.addEventListener("click", () => {
+            clearTimeout(timer);
+            button.classList.add("confirmed");
+            label.textContent = "Let\u2019s go";
+            icon.setAttribute("d", check);
+            timer = window.setTimeout(() => {
+              button.classList.remove("confirmed");
+              label.textContent = initial;
+              icon.setAttribute("d", arrow);
+            }, 1300);
+          });
+        }
+        var styles = String.raw`
+@scope ([data-inlay="halftone"]) {
+  @media (prefers-reduced-motion:no-preference) {
+    .confirmed .arrow-badge svg { animation:halftone-check .36s ease-out; }
+    @keyframes halftone-check { from { scale:.55; rotate:-16deg; } 60% { scale:1.14; } }
+  }
+
+  :scope {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 40px 12px;
+    background: radial-gradient(#7871bd42 .8px, transparent 1px) center / 8px 8px, #e4e2fa;
+  }
+  .halftone-button {
+    --badge-size: 42px;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 0;
+    border-radius: 100px;
+    background: #fff;
+    color: #171421;
+    box-shadow: 0 10px 21px -12px #4536a354, 0 2px 4px #39366819;
+    font: 500 16px/1 system-ui, sans-serif;
+    letter-spacing: -.035em;
+    cursor: pointer;
+    transition: transform .2s ease;
+  }
+  .halftone-button:active { transform: scale(.97); }
+  .halftone-button:focus-visible { outline: 2px solid #6a4ab7; outline-offset: 4px; }
+  .label-surface {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: var(--badge-size);
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 100px;
+    /* Let the dots run behind the round badge, including both curved corners. */
+    padding: 0 calc(15px + var(--badge-size)) 0 16px;
+  }
+  .label {
+    position: relative;
+    min-width: 82px;
+    overflow-wrap: anywhere;
+  }
+  .label-surface::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 60px 45px at var(--glow-x, 50%) var(--glow-y, 50%), #ffc66d, #e452ab 42%, #755fff 70%, transparent);
+    mask-image: radial-gradient(black 33%, transparent 38%);
+    mask-size: 5px 5px;
+    mask-position: center;
+    opacity: 0;
+    transition: opacity .18s ease;
+  }
+  .halftone-button:focus-visible .label-surface::before { opacity: .86; }
+  @media (hover: hover) {
+    .label-surface:hover::before { opacity: .86; }
+    .halftone-button:hover .arrow-badge svg { transform: translateX(2px); }
+  }
+  .arrow-badge {
+    flex: 0 0 var(--badge-size);
+    height: var(--badge-size);
+    margin-left: calc(-1 * var(--badge-size));
+    z-index: 1;
+    pointer-events: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #201c34;
+    color: #fff;
+  }
+  .arrow-badge svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+  }
+  .halftone-button.confirmed .arrow-badge { background: #08795b; }
+  .halftone-button.confirmed .arrow-badge svg { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .halftone-button, .label-surface::before, .arrow-badge svg { transition: none; }
+    .halftone-button:is(:hover,:active), .halftone-button:hover .arrow-badge svg { transform: none; }
+  }
+}
+`;
+
+        // <stdin>
+        connectHalftone(document.querySelector(".halftone-button"));
+      })();
+      /*! Bundled license information:
+
+react/cjs/react-jsx-runtime.production.js:
+  (**
+   * @license React
+   * react-jsx-runtime.production.js
+   *
+   * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+*/
+    </script>
+  </body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 Pranav Gawai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-->

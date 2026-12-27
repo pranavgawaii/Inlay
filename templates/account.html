@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="/assets/css/account.css?v=account3">
+<script type="module" src="/assets/js/account.js?v=account3"></script>
+<section id="settings">
+<h1>Account settings</h1>
+<p id="account-state" role="status">Checking your session…</p>
+<button id="login-account" hidden>Sign in</button>
+<div id="account-content" hidden>
+  <div class="identity">
+    <button type="button" id="choose-image" aria-label="Change photo" title="Change photo"><span id="portrait"></span><span class="camera"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></span></button><div><strong id="account-name"></strong><p id="account-email"></p></div>
+    <div class="signal" aria-hidden="true"></div>
+  </div>
+  <form id="profile-form">
+    <label for="display-name">Display name</label>
+    <div class="account-row">
+      <input id="display-name" required maxlength="60" autocomplete="nickname">
+      <input id="new-photo" hidden type="file" accept="image/jpeg,image/png,image/webp">
+      <button type="submit" class="primary-account">Save changes</button>
+    </div>
+    <p role="status" id="edit-result"></p>
+  </form>
+  <a class="account-row" href="/components/?saved"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/></svg>Saved components</span><span><span id="saved-total"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></a>
+  <div class="account-row"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Connected accounts</span><span id="connections"></span></div>
+  <div class="account-row"><button id="logout-account"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Sign out</button><button id="delete-account">Delete account</button></div>
+  <p id="deletion-note"></p>
+</div>
+<dialog id="confirm-deletion" aria-labelledby="delete-title">
+  <form>
+    <h2 id="delete-title">Delete your Inlay account?</h2>
+    <p>This permanently removes your Inlay profile and saved components on every device. Your Google or GitHub account stays intact.</p>
+    <label for="confirm-word">Type DELETE to confirm</label>
+    <input id="confirm-word" autocomplete="off" required pattern="DELETE">
+    <p role="alert"></p>
+    <div class="account-row"><button type="button">Cancel</button><button type="submit" disabled>Delete permanently</button></div>
+  </form>
+</dialog>
+</section>

@@ -1,0 +1,9 @@
+# Collapse generated output in GitHub reviews. Keep the editable demos and TSX visible.
+r/*.json linguist-generated=true
+registry.json linguist-generated=true
+source/*.html linguist-generated=true
+site/components/**/index.html linguist-generated=true
+demos/react/**/index.html linguist-generated=true
+assets/js/catalog.js linguist-generated=true
+assets/vendor/** linguist-vendored=true
+*.webp binary
