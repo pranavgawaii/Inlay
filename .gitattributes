@@ -1,0 +1,7 @@
+# Generated registry and static output. Review the sources in app/react,
+# app/src, app/templates and app/scripts.
+app/r/*.json linguist-generated=true
+app/registry.json linguist-generated=true
+app/assets/js/catalog.js linguist-generated=true
+app/assets/vendor/** linguist-vendored=true
+*.webp binary

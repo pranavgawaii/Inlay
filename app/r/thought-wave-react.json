@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thought-wave-react",
+  "title": "Thought Wave (React)",
+  "description": "Two strands of light weave beside a softly shimmering status label.",
+  "type": "registry:item",
+  "categories": [
+    "loaders"
+  ],
+  "files": [
+    {
+      "path": "react/thought-wave.tsx",
+      "type": "registry:file",
+      "target": "components/inlay/thought-wave.tsx",
+      "content": "type ThoughtWaveProps = {\n  label?: string;\n  color?: \"Blue\" | \"Purple\" | \"Red\" | \"Orange\" | \"Green\";\n  className?: string;\n};\n\nexport function ThoughtWave({ label = \"Thinking\", color = \"Purple\", className }: ThoughtWaveProps) {\n  return (\n    <span data-inlay=\"thought-wave\" data-color={color} role=\"status\" className={className}>\n      <style>{styles}</style>\n      <svg viewBox=\"0 0 68 40\" aria-hidden=\"true\">\n        {[0, 1].map((strand) => (\n          <g key={strand} fill={strand ? \"var(--wave-accent, #bca5ff)\" : \"currentColor\"}>\n            {Array.from({ length: 13 }, (_, i) => {\n              const phase = i / 12 + strand / 2;\n              return <circle key={i} cx={4 + i * 5} cy={20 + Math.round(12 * Math.sin(phase * Math.PI * 2))}\n                r={1.6 + Math.sin(i * Math.PI / 12)} style={{ animationDelay: (phase - 2) * 1800 + \"ms\" }} />;\n            })}\n          </g>\n        ))}\n      </svg>\n      <span>{label}</span>\n    </span>\n  );\n}\n\nconst styles = `\n[data-inlay=\"thought-wave\"] {\n  display:inline-flex;align-items:center;gap:.65em;\n  font:500 1em/1.3 Syne,system-ui,sans-serif;\n}\n[data-inlay=\"thought-wave\"][data-color=\"Blue\"] {--wave-accent:#74b4ff}\n[data-inlay=\"thought-wave\"][data-color=\"Red\"] {--wave-accent:#ff7482}\n[data-inlay=\"thought-wave\"][data-color=\"Orange\"] {--wave-accent:#ffa962}\n[data-inlay=\"thought-wave\"][data-color=\"Green\"] {--wave-accent:#54dfa3}\n[data-inlay=\"thought-wave\"] svg {width:2.65em;flex:none}\n@media (prefers-reduced-motion:no-preference) {\n  [data-inlay=\"thought-wave\"] circle {\n    cy:20px;transform-box:fill-box;transform-origin:center;\n    animation:inlay-thought-wave 1.8s linear infinite;\n  }\n  @media (forced-colors:none) {\n    @supports (background-clip:text) and (-webkit-text-fill-color:transparent) {\n      [data-inlay=\"thought-wave\"] > span {\n        background:linear-gradient(110deg,currentColor 36%,var(--wave-accent,#bca5ff) 45%,white 50%,var(--wave-accent,#bca5ff) 55%,currentColor 64%) 100% 0/300% 100% no-repeat;\n        background-clip:text;\n        -webkit-text-fill-color:transparent;\n        animation:inlay-thought-glint 1.8s linear infinite;\n      }\n    }\n  }\n  @keyframes inlay-thought-glint {\n    0%,12% {background-position:100% 0}\n    86%,100% {background-position:0 0}\n  }\n  @keyframes inlay-thought-wave {\n    0%,100% {transform:translateY(0) scale(1.1);opacity:1}\n    12.5% {transform:translateY(8.5px) scale(1);opacity:.9}\n    25% {transform:translateY(12px) scale(.85);opacity:.75}\n    37.5% {transform:translateY(8.5px) scale(.68);opacity:.5}\n    50% {transform:translateY(0) scale(.6);opacity:.35}\n    62.5% {transform:translateY(-8.5px) scale(.68);opacity:.5}\n    75% {transform:translateY(-12px) scale(.85);opacity:.75}\n    87.5% {transform:translateY(-8.5px) scale(1);opacity:.9}\n  }\n}\n`;\n"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "inlay-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cards:build": "npm run build:registry && node scripts/social-cards.mjs && node scripts/build-site.mjs",
+    "cards:preview": "node scripts/card-board.mjs",
+    "build:browser": "tsc -p tsconfig.browser.json",
+    "build:registry": "npm run build:browser && node scripts/build-static-demos.mjs && node scripts/build-registry.ts && node scripts/build-react.mjs && node scripts/format-source.mjs && node scripts/build-pages.ts && node scripts/build-site.mjs",
+    "check": "tsc --noEmit && node scripts/check-components.mjs",
+    "preview": "npm run build:registry && python3 scripts/preview.py",
+    "test": "node scripts/check-admin.mjs && node scripts/check-welcome.mjs && node scripts/check-react.mjs && node scripts/smoke-components.mjs && node scripts/check-pages.mjs && node scripts/check-discovery.mjs && python3 scripts/check-preview.py && python3 scripts/check-release.py && python3 scripts/check-install.py",
+    "release": "npm run verify && npm audit --audit-level=high && python3 scripts/release.py",
+    "verify": "npm run build:registry && npm run check && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "prettier": "3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "typescript": "5.9"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "jose": "^6.3.1",
+    "standardwebhooks": "^1.4.2"
+  }
+}

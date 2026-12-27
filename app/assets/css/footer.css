@@ -1,0 +1,213 @@
+body.landing {
+  padding-bottom: 0;
+}
+.landing .inlay-footer {
+  margin-inline: -10px;
+  margin-top: 0;
+  width: calc(100% + 20px);
+}
+.inlay-footer {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(54px, 8vw, 120px);
+  background: color-mix(in srgb, var(--paper) 96%, var(--ink));
+  border-top: 1px solid var(--edge);
+  color: var(--ink);
+}
+.inlay-footer .wrap {
+  width: 100%;
+  max-width: none;
+  padding: clamp(22px, 3.4vw, 40px) clamp(20px, 3.4vw, 44px) 0;
+  position: relative;
+  z-index: 1;
+}
+.inlay-footer .wrap,
+.end-type canvas {
+  transform: translateY(var(--arrival, 0px));
+  transition: transform 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .inlay-footer .wrap,
+  .end-type canvas {
+    transition: none;
+  }
+}
+.end-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: clamp(24px, 6vw, 96px);
+  padding-bottom: 36px;
+}
+.end-grid > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+}
+.inlay-footer .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 23px Syne;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.inlay-footer .brand img {
+  width: 26px;
+  height: 26px;
+}
+.end-grid h2 {
+  font: 500 15px Syne;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 4px 0 7px;
+}
+.end-grid p,
+.inlay-footer a,
+.end-credits {
+  color: var(--muted);
+  font:
+    400 14px/1.45 Syne,
+    sans-serif;
+  text-decoration: none;
+}
+.end-grid p {
+  max-width: 246px;
+  line-height: 1.6;
+}
+.end-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+
+  padding-bottom: 20px;
+}
+.end-credits,
+.end-credits a {
+  font-size: 13px;
+}
+.end-credits span {
+  margin-right: auto;
+}
+.end-credits span a {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+}
+.end-credits span a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.end-credits span a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .end-credits span a::after {
+    transition: transform 240ms cubic-bezier(.22,.75,.23,1);
+  }
+
+}
+.end-credits > a:last-child {
+  color: var(--ink);
+}
+.inlay-footer a:is(:hover, :focus-visible) {
+  color: var(--highlight);
+}
+.end-type {
+  height: clamp(156px, 21vw, 326px);
+  pointer-events: none;
+}
+.end-type canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 800px) {
+  .end-grid {
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 28px 12px;
+    padding: 0 0 28px;
+  }
+  .end-about {
+    grid-column: 1/-1;
+  }
+  .end-grid p {
+    max-width: 100%;
+  }
+  .end-credits span {
+    width: 100%;
+  }
+  .end-credits {
+    gap: 12px 18px;
+  }
+  .end-credits > a:last-child {
+    margin-left: auto;
+  }
+}
+@media (max-width: 520px) {
+  .end-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .end-grid > div:last-child {
+    grid-column: 1/-1;
+  }
+  .end-credits,
+  .end-credits a {
+    font-size: 12px;
+  }
+  .end-type {
+    height: 32vw;
+  }
+}
+.project-info {
+  max-width: 720px;
+  margin: 72px auto;
+  line-height: 1.75;
+  font-size: 17px;
+}
+.project-info h1 {
+  font: 500 clamp(40px, 6vw, 72px)/1.05 Syne;
+  letter-spacing: -0.06em;
+  margin: 0 0 30px;
+}
+.project-info h2 {
+  font: 500 26px/1.2 Syne;
+  letter-spacing: -0.03em;
+  margin: 40px 0 12px;
+  scroll-margin-top: 100px;
+}
+.project-info p {
+  color: var(--muted);
+  margin-block: 12px;
+}
+.project-info a {
+  color: var(--highlight);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-info pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--panel);
+  font:
+    13px/1.65 ui-monospace,
+    monospace;
+}
+.bar .brand {
+  color: var(--ink);
+}
+
+.project-info p a {
+  display: inline;
+}

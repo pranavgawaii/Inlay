@@ -1,0 +1,66 @@
+name: Check Inlay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm run verify
+      - run: test -z "$(git status --porcelain)"
+      - name: Build production assets
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'pranavgawaii/Inlay'
+        env:
+          INLAY_COUNTS: '1'
+          CLERK_PUBLISHABLE_KEY: ${{ vars.INLAY_CLERK_PUBLIC }}
+          INLAY_REPOSITORY: https://github.com/pranavgawaii/inlay
+        run: python3 scripts/release.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'pranavgawaii/Inlay'
+        with:
+          name: inlay-site
+          path: app/dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'pranavgawaii/Inlay'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: inlay-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app/functions
+            app/admin
+            app/catalog.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: inlay-site
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save wrangler@4.177.0 jose@6.3.1 standardwebhooks@1.4.2
+      - name: Publish verified site to Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.INLAY_CF_ACCOUNT }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.INLAY_PAGES_TOKEN }}
+        working-directory: app
+        run: ../node_modules/.bin/wrangler pages deploy ../dist --project-name=inlay --branch=main --commit-hash="$GITHUB_SHA"

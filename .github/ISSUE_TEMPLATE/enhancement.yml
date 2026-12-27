@@ -1,0 +1,56 @@
+{
+  "name": "Improvement",
+  "description": "Improve an existing interaction",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Remove personal data before posting. Report security issues privately using SECURITY.md."
+      }
+    },
+    {
+      "type": "input",
+      "id": "component",
+      "attributes": {
+        "label": "Component or area"
+      }
+    },
+    {
+      "type": "input",
+      "id": "page",
+      "attributes": {
+        "label": "Page URL"
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-0",
+      "attributes": {
+        "label": "Current behavior"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-1",
+      "attributes": {
+        "label": "Proposed change"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "detail-2",
+      "attributes": {
+        "label": "How can we verify the result?"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}

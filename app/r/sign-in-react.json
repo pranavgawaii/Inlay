@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in-react",
+  "title": "Sign-In Roll (React)",
+  "description": "The Inlay sign-in button rolls its letters upward in sequence on hover or keyboard focus.",
+  "type": "registry:item",
+  "categories": [
+    "buttons"
+  ],
+  "files": [
+    {
+      "path": "react/sign-in.tsx",
+      "type": "registry:file",
+      "target": "components/inlay/sign-in.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\ntype SignInProps = Omit<ComponentPropsWithoutRef<\"button\">, \"children\"> & {\n  label?: string;\n};\n\nexport function SignIn({ label = \"Sign in\", ...props }: SignInProps) {\n  return (\n    <span data-inlay=\"sign-in\">\n      <style>{styles}</style>\n      <button type=\"button\" aria-label={label} {...props}>\n        <span aria-hidden=\"true\">\n          {Array.from(label, (letter, index) => (\n            <span key={index} data-glyph={letter} style={{ transitionDelay: index * 18 + \"ms\" }}>\n              {letter}\n            </span>\n          ))}\n        </span>\n      </button>\n    </span>\n  );\n}\n\nconst styles = `\n@scope ([data-inlay=\"sign-in\"]) {\n  :scope {display:inline-grid;place-items:center}\n  button {\n    appearance:none;\n    border:0;\n    border-radius:30px;\n    padding:0 17px;\n    min-width:86px;\n    height:40px;\n    background:light-dark(#191824,#fafafa);\n    color:light-dark(#fff,#101014);\n    font:500 14px/1.4 Syne,system-ui,sans-serif;\n    cursor:pointer;\n  }\n  button:disabled {opacity:.5;cursor:default}\n  button > span {display:inline-flex;vertical-align:middle;overflow:hidden;white-space:pre;pointer-events:none}\n  [data-glyph] {display:block;position:relative}\n  [data-glyph]::after {content:attr(data-glyph);position:absolute;left:0;top:100%}\n  @media (prefers-reduced-motion:no-preference) {\n    [data-glyph] {transition:transform 320ms cubic-bezier(.22,.75,.23,1)}\n    button:enabled:is(:focus-visible,:active) [data-glyph] {transform:translateY(-100%)}\n    @media (hover:hover) {\n      button:enabled:hover [data-glyph] {transform:translateY(-100%)}\n    }\n  }\n}\n`;\n"
+    }
+  ]
+}
